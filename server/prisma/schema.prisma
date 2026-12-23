@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// 原始热点条目（单个来源的一条数据）
+model HotItem {
+  id         String   @id @default(cuid())
+  eventId    String?
+  event      Event?   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  title      String
+  source     String
+  sourceUrl  String?
+  rank       Int?
+  heat       Float?
+  rawPayload String?
+  fetchedAt  DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@index([source, fetchedAt])
+  @@index([eventId])
+}
+
+// 跨源聚类后的事件（同一件事）
+model Event {
+  id          String       @id @default(cuid())
+  title       String
+  summary     String?
+  insight     String?
+  sentiment   String?
+  category    String?
+  prediction  String?
+  hotScore    Float        @default(0)
+  status      String       @default("active")
+  firstSeenAt DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  items       HotItem[]
+  trend       TrendPoint[]
+
+  @@index([hotScore])
+  @@index([category])
+}
+
+// 热度历史采样点（用于趋势图 / 爆点预测）
+model TrendPoint {
+  id         String   @id @default(cuid())
+  eventId    String
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  score      Float
+  capturedAt DateTime @default(now())
+
+  @@index([eventId, capturedAt])
+}

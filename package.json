@@ -1,0 +1,16 @@
+{
+  "name": "pulse-ai-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "pnpm --filter server dev",
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "start:server": "pnpm --filter server start",
+    "db:generate": "pnpm --filter server prisma:generate",
+    "db:migrate": "pnpm --filter server prisma:migrate",
+    "typecheck": "pnpm --filter server typecheck",
+    "test": "pnpm --filter server test"
+  }
+}

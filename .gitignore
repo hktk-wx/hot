@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# 环境变量（含密钥，不入库）
+.env
+
+# SQLite 数据库文件
+server/dev.db
+server/dev.db-journal
+server/prisma/dev.db
+
+# Prisma 生成产物
+server/src/generated/
+
+# 前端构建产物
+web/dist/
